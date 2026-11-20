@@ -80,9 +80,9 @@ function labelKategori(kategori) {
   }
 }
 
-produkUmkm.forEach((produk) => {
-  console.log("Debug produk:", produk.nama, "stok:", produk.stok);
-});
+// produkUmkm.forEach((produk) => {
+//   console.log("Debug produk:", produk.nama, "stok:", produk.stok);
+// });
 // console.table(produkUmkm);
 
 const produkGrid = document.querySelector("#produk-grid");
