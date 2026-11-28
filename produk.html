@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Florist - Website UMKM</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/app.js" defer></script>
+    <!-- <script src="js/app.js" defer></script> -->
+    <script type="module" src="js/catalog-api.js"></script>
 </head>
 
 <body>
     <a class="skip-link" href="#konten">Lewat ke konten utama</a>
+
     <header class="site-header">
         <nav class="nav" aria-label="Navigasi utama">
             <a class="brand" href="index.html">Florist</a>
@@ -23,6 +25,7 @@
             </ul>
         </nav>
     </header>
+
     <main id="konten" class="page">
         <h1>Produk Florist</h1>
         <p>Pilih produk sesuai kebutuhan hadiah anda</p>
@@ -31,18 +34,21 @@
             <h2 id="kategori-title">Kategori Produk</h2>
             <ul>
                 <li>Fresh Flowers</li>
-
                 <li>Bouquets</li>
             </ul>
+
             <figure class="media-card">
                 <img src="assets\images\presh.svg" alt="Koleksi fresh flowers Kami" width="640" height="360" />
                 <figcaption>Fresh Flowers 1 tangkai - Rp10.000</figcaption>
             </figure>
+
             <figure class="media-card">
                 <img src="assets\images\bearbuket.svg" alt="Koleksi bear bouquet Kami" width="640" height="360" />
                 <figcaption>Bear Bouquet - Small - Rp50.000</figcaption>
             </figure>
         </section>
+
+        <!-- Produk Pilihan -->
         <section aria-labelledby="produk-pilihan-title">
             <h2 id="produk-pilihan-title">Produk Pilihan</h2>
             <div class="product-grid">
@@ -80,37 +86,43 @@
                 </article>
             </div>
         </section>
+       
 
-        <section class="section" aria-labelledby="produk-dinamis-title">
-            <div class="section-header">
-                <p class="eyebrow">Data JavaScript</p>
-                <h2 id="produk-dinamis-title">Produk dari Data Lokal</h2>
-                <p id="produk-ringkasan">Data produk akan dimuat melalui JavaScript.</p>
-                <p id="produk-unggulan">Produk unggulan akan ditentukan melalui JavaScript.</p>
+        
+        <section class="product-section" aria-labelledby="produk-title">
+            <div class="section-heading">
+                <p class="eyebrow">Katalog</p>
+                <h2 id="produk-title">Produk Unggulan UMKM</h2>
+                <p id="catalog-status" class="catalog-status" aria-live="polite">
+                    Produk belum dimuat.
+                </p>
+                <p id="produk-ringkasan">Menunggu data produk.</p>
+                <p id="produk-unggulan">
+                    Produk unggulan akan muncul setelah data dimuat.
+                </p>
+                <p id="produk-status" class="produk-status">
+                    Produk belum dimuat.
+                </p>
+                
             </div>
-            <div id="produk-dinamis" class="js-product-grid"></div>
-            <section class="product-section" aria-labelledby="produk-title">
-                <div class="section-heading">
-                    <p class="eyebrow">Katalog</p>
-                    <h2 id="produk-title">Produk Unggulan UMKM</h2>
-                    <p id="produk-status" class="produk-status">Produk belum dimuat.</p>
-                </div>
+            <div class="filter-bar" aria-label="Filter kategori produk">
+                <button type="button" class="filter-button is-active" data-filter="Semua">Semua</button>
+                <button type="button" class="filter-button" data-filter="Flowers">Flowers</button>
+                <button type="button" class="filter-button" data-filter="Bundling">Bundling</button>
+                <button type="button" class="filter-button" data-filter="Bear">Bear</button>
+                <button type="button" class="filter-button" data-filter="Aksesori">Aksesoris</button>
+            </div>
 
-                <div class="filter-bar" aria-label="Filter kategori produk">
-                    <button type="button" class="filter-button is-active" data-filter="Semua">Semua</button>
-                    <button type="button" class="filter-button" data-filter="Flowers">Flowers</button>
-                    <button type="button" class="filter-button" data-filter="Bundling">Bundling</button>
-                    <button type="button" class="filter-button" data-filter="Bear">Bear</button>
-                    <button type="button" class="filter-button" data-filter="Aksesori">Aksesoris</button>
-
-                </div>
-
-                <div id="produk-grid" class="product-grid" aria-live="polite"></div>
-            </section>
+            <!-- Tempat render Fetch API dari JSON -->
+            <div id="produk-dinamis" class="product-grid" aria-live="polite"></div>
         </section>
+
+        <!-- Daftar Harga -->
         <section aria-labelledby="harga-title">
             <h2 id="harga-title">Daftar Harga</h2>
+
             <div class="table-scroll" role="region" aria-labelledby="daftar-harga-caption" tabindex="0">
+
                 <table>
                     <caption>Daftar harga produk Florist</caption>
                     <thead>
@@ -120,28 +132,29 @@
                             <th scope="col">Harga</th>
                         </tr>
                     </thead>
+
                     <tbody>
                         <tr>
                             <th scope="row">Fresh Flowers</th>
-                            <td> 1 Tangkai</td>
+                            <td>1 Tangkai</td>
                             <td>Rp10.000</td>
                         </tr>
                         <tr>
                             <th scope="row">Flower Bouquet</th>
-                            <td> 3 Tangkai</td>
+                            <td>3 Tangkai</td>
                             <td>Rp70.000</td>
                         </tr>
                         <tr>
-                            <th scope="row">Bear Bouquet </th>
-                            <td> Small </td>
+                            <th scope="row">Bear Bouquet</th>
+                            <td>Small</td>
                             <td>Rp50.000</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-
         </section>
     </main>
+
     <footer class="site-footer">
         <p>&copy; 2026 Florist. Data pada halaman ini bersifat dummy</p>
         <a href="kontak.html">Hubungi Kami</a>

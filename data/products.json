@@ -1,0 +1,39 @@
+[
+  {
+    "id": "bloom-box",
+    "name": "Bloom Box",
+    "category": "Flowers",
+    "price": 85000,
+    "stock": 12,
+    "featured": true,
+    "description": "Rangkaian bunga segar dalam kotak elegan untuk hadiah spesial."
+  },
+  {
+    "id": "flowers-bouquet",
+    "name": "Flowers Bouquet",
+    "category": "Flowers",
+    "price": 70000,
+    "stock": 12,
+    "featured": false,
+    "description": "Buket bunga segar pilihan yang dirangkai manis untuk berbagai momen."
+  },
+  { 
+    "id":"bear-bouquet",
+    "name": "Bear Bouquet", 
+    "category": "Bear",
+    "price": 50000,
+    "stock": 2,
+    "featured": false,
+    "description": "Buket istimewa dengan hiasan boneka beruang yang menggemaskan, cocok untuk hadiah orang tersayang."
+  },
+  { 
+    "id":"gift set",
+    "name": "Gift Set", 
+    "category": "Bundling",
+    "price": 110000,
+    "stock": 2,
+    "featured": false,
+    "description": "Paket hadiah spesial berisi pilihan hadiah menarik yang dikemas cantik untuk berbagai momen."
+  }
+  
+]
