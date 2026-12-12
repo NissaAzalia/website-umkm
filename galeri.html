@@ -5,16 +5,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Florist - Website UMKM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/app.js" defer></script>
 </head>
 
 <body>
     <a class="skip-link" href="#konten">Lewat ke konten utama</a>
     <header class="site-header">
         <nav class="nav" aria-label="Navigasi utama">
-            <a class="brand" href="index.html">Florist</a>
-            <ul>
+            <div class="nav-top">
+                <a class="brand" href="index.html">Florist</a>
+                <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu"
+                    aria-label="Buka menu navigasi">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </div>
+            <ul id="nav-menu">
                 <li><a href="index.html">Beranda</a></li>
                 <li><a href="tentang.html">Tentang Kami</a></li>
                 <li><a href="produk.html">Produk</a></li>
@@ -29,12 +44,12 @@
             <h2 id="media-title">Media Usaha</h2>
             <div class="gallery-grid">
                 <figure class="media-card">
-                    <img src="assets\images\flower.svg" width="640" height="360" loading="lazy"
+                    <img src="assets/images/flower.svg" width="640" height="360" loading="lazy"
                         alt="Koleksi Florist Kami" />
                     <figcaption>Koleksi produk membantu pelanggan mengenali pilihan bunga.</figcaption>
                 </figure>
                 <figure class="media-card">
-                    <img src="assets\images\rangkai.svg" width="640" height="360" loading="lazy"
+                    <img src="assets/images/rangkai.svg" width="640" height="360" loading="lazy"
                         alt="Florist sedang merangkai bunga menjadi buket">
                     <figcaption>Proses florist merangkai bunga menjadi buket</figcaption>
                 </figure>
@@ -44,15 +59,15 @@
         <section aria-labelledby="audio-title">
             <h2 id="audio-title">Nada Penanda Store</h2>
             <p id="audio-note">Nada uji singkat memastikan elemen audio dan kontrol browser dapat diperiksa.</p>
-            <audio controls aria-describedby="audio-note" src="assets\audio\intrumen.mp3">
+            <audio controls aria-describedby="audio-note" src="assets/audio/intrumen.mp3">
                 Browser Anda tidak mendukung pemutar audio.
             </audio>
         </section>
     </main>
     <footer class="site-footer">
         <p>&copy; 2026 Florist. Data pada halaman ini bersifat dummy</p>
-        <a href="kontak.html">Hubungi Kami</a>
     </footer>
+    <script src="js/nav.js" defer></script>
 </body>
 
 </html>

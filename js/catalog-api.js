@@ -3,6 +3,7 @@ const catalogStatus = document.querySelector("#catalog-status");
 const produkGrid = document.querySelector("#produk-dinamis");
 const produkRingkasan = document.querySelector("#produk-ringkasan");
 const produkUnggulan = document.querySelector("#produk-unggulan");
+const produkStatus = document.querySelector("#produk-status");
 const tombolFilter = document.querySelectorAll("[data-filter]");
 
 console.log(catalogStatus, produkGrid, produkRingkasan, produkUnggulan, tombolFilter);
@@ -49,18 +50,42 @@ function getStockStatus(stock) {
 
 function createProductCard(product) {
   const card = document.createElement("article");
-  card.classList.add("js-product-card");
+  card.classList.add("product-card", "js-product-card");
 
-  const title = document.createElement("h3");
-  title.textContent = product.name;
+  // Gambar produk
+  if (product.image) {
+    const image = document.createElement("img");
+    image.src = product.image;
+    image.alt = product.name;
+    image.classList.add("product-image");
+    card.append(image);
+  }
 
+  // Keterangan kategori
   const category = document.createElement("p");
   category.classList.add("category-note");
   category.textContent = product.category;
 
+  // Badge unggulan
+  if (product.featured) {
+    const badge = document.createElement("span");
+    badge.classList.add("product-badge");
+    badge.textContent = "Unggulan";
+    card.append(category, badge);
+  } else {
+    card.append(category);
+  }
+
+  // Nama produk
+  const title = document.createElement("h3");
+  title.textContent = product.name;
+
+  // Deskripsi
   const description = document.createElement("p");
+  description.classList.add("product-description");
   description.textContent = product.description;
 
+  // Harga
   const price = document.createElement("p");
   price.classList.add("price");
   price.textContent = new Intl.NumberFormat("id-ID", {
@@ -69,9 +94,9 @@ function createProductCard(product) {
     maximumFractionDigits: 0,
   }).format(product.price);
 
-  const stock = document.createElement("span");
+  // Status stok
   const status = getStockStatus(product.stock);
-
+  const stock = document.createElement("span");
   stock.classList.add("stock-badge");
 
   if (status.className) {
@@ -80,6 +105,17 @@ function createProductCard(product) {
 
   stock.textContent = status.label;
 
+  // Bagian harga dan stok
+  const productInfo = document.createElement("div");
+  productInfo.classList.add("product-info");
+  productInfo.append(price, stock);
+
+  // Tombol kontak
+  const contactLink = document.createElement("a");
+  contactLink.href = "kontak.html";
+  contactLink.textContent = "Tanya Produk";
+  contactLink.classList.add("button");
+
   // Tombol sembunyikan
   const removeButton = document.createElement("button");
   removeButton.type = "button";
@@ -87,17 +123,20 @@ function createProductCard(product) {
   removeButton.classList.add("ghost-button");
 
   removeButton.addEventListener("click", () => {
-    hiddenProducts.push(product.id);
-
     card.remove();
+
+    const remaining =
+      produkGrid.querySelectorAll(".js-product-card").length;
+
+    produkRingkasan.textContent =
+      `${remaining} produk ditampilkan.`;
 
     produkStatus.textContent =
       "Satu kartu disembunyikan dari tampilan sementara.";
-
-    updateSummary();
   });
 
-  card.append(title, category, description, price,stock,removeButton);
+  card.append(title, description, productInfo, contactLink, removeButton);
+
   return card;
 }
 
@@ -141,10 +180,15 @@ function renderProducts(items) {
   }
 
   items.forEach((product) => {
-    produkGrid.append(createProductCard(product));
+    const column = document.createElement("div");
+    column.classList.add("col-12", "col-md-4");
+
+    column.append(createProductCard(product));
+    produkGrid.append(column);
   });
 
   produkRingkasan.textContent = `${items.length} produk ditampilkan.`;
+  produkStatus.textContent = "Semua produk berhasil ditampilkan.";
 }
 
 tombolFilter.forEach((tombol) => {
@@ -161,8 +205,8 @@ tombolFilter.forEach((tombol) => {
     const filtered = activeCategory === "Semua"
       ? products
       : products.filter(
-          (product) => product.category === activeCategory
-        );
+        (product) => product.category === activeCategory
+      );
 
     renderProducts(filtered);
 

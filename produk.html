@@ -5,9 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Florist - Website UMKM</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css" />
     <!-- <script src="js/app.js" defer></script> -->
-    <script type="module" src="js/catalog-api.js"></script>
+    <!-- <script type="module" src="js/catalog-api.js"></script> -->
 </head>
 
 <body>
@@ -15,8 +23,16 @@
 
     <header class="site-header">
         <nav class="nav" aria-label="Navigasi utama">
-            <a class="brand" href="index.html">Florist</a>
-            <ul>
+            <div class="nav-top">
+                <a class="brand" href="index.html">Florist</a>
+                <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu"
+                    aria-label="Buka menu navigasi">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <ul id="nav-menu">
                 <li><a href="index.html">Beranda</a></li>
                 <li><a href="tentang.html">Tentang Kami</a></li>
                 <li><a aria-current="page" href="produk.html">Produk</a></li>
@@ -26,70 +42,32 @@
         </nav>
     </header>
 
-    <main id="konten" class="page">
+    <main id="konten" class="page container py-5">
         <h1>Produk Florist</h1>
         <p>Pilih produk sesuai kebutuhan hadiah anda</p>
 
-        <section aria-labelledby="kategori-title">
+        <section class="mb-5" aria-labelledby="kategori-title">
             <h2 id="kategori-title">Kategori Produk</h2>
-            <ul>
-                <li>Fresh Flowers</li>
-                <li>Bouquets</li>
-            </ul>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <figure class="media-card">
+                        <img src="assets/images/presh.svg" alt="Koleksi fresh flowers Kami" width="640" height="360" />
+                        <figcaption>Fresh Flowers 1 tangkai - Rp10.000</figcaption>
+                    </figure>
+                </div>
 
-            <figure class="media-card">
-                <img src="assets\images\presh.svg" alt="Koleksi fresh flowers Kami" width="640" height="360" />
-                <figcaption>Fresh Flowers 1 tangkai - Rp10.000</figcaption>
-            </figure>
-
-            <figure class="media-card">
-                <img src="assets\images\bearbuket.svg" alt="Koleksi bear bouquet Kami" width="640" height="360" />
-                <figcaption>Bear Bouquet - Small - Rp50.000</figcaption>
-            </figure>
-        </section>
-
-        <!-- Produk Pilihan -->
-        <section aria-labelledby="produk-pilihan-title">
-            <h2 id="produk-pilihan-title">Produk Pilihan</h2>
-            <div class="product-grid">
-                <article class="product-card">
-                    <span class="product-badge">Terlaris</span>
-                    <h3>Fresh Flowers</h3>
-                    <p>Bunga segar pilihan dengan tampilan cantik dan harum</p>
-                    <p class="price">Rp10.000</p>
-                    <div class="card-actions">
-                        <a class="button" href="kontak.html">Tanya produk</a>
-                        <a href="#harga-title">Lihat tabel harga</a>
-                    </div>
-                </article>
-
-                <article class="product-card">
-                    <span class="product-badge">Terbaru</span>
-                    <h3>Bear Bouquet</h3>
-                    <p>Boneka pilihan dengan tampilan modern.</p>
-                    <p class="price">Rp50.000</p>
-                    <div class="card-actions">
-                        <a class="button" href="kontak.html">Tanya produk</a>
-                        <a href="#harga-title">Lihat tabel harga</a>
-                    </div>
-                </article>
-
-                <article class="product-card">
-                    <span class="product-badge">Hemat</span>
-                    <h3>Flower Bouquet</h3>
-                    <p>Rangkaian bunga cantik yang cocok untuk hadiah.</p>
-                    <p class="price">Rp70.000</p>
-                    <div class="card-actions">
-                        <a class="button" href="kontak.html">Tanya produk</a>
-                        <a href="#harga-title">Lihat tabel harga</a>
-                    </div>
-                </article>
+                <div class="col-md-6">
+                    <figure class="media-card">
+                        <img src="assets/images/bearbuket.svg" alt="Koleksi bear bouquet Kami" width="640"
+                            height="360" />
+                        <figcaption>Bear Bouquet - Small - Rp50.000</figcaption>
+                    </figure>
+                </div>
             </div>
-        </section>
-       
 
-        
-        <section class="product-section" aria-labelledby="produk-title">
+        </section>
+
+        <section class="product-section mb-5" aria-labelledby="produk-title">
             <div class="section-heading">
                 <p class="eyebrow">Katalog</p>
                 <h2 id="produk-title">Produk Unggulan UMKM</h2>
@@ -103,9 +81,9 @@
                 <p id="produk-status" class="produk-status">
                     Produk belum dimuat.
                 </p>
-                
+
             </div>
-            <div class="filter-bar" aria-label="Filter kategori produk">
+            <div class="filter-bar mb-4" aria-label="Filter kategori produk">
                 <button type="button" class="filter-button is-active" data-filter="Semua">Semua</button>
                 <button type="button" class="filter-button" data-filter="Flowers">Flowers</button>
                 <button type="button" class="filter-button" data-filter="Bundling">Bundling</button>
@@ -114,40 +92,98 @@
             </div>
 
             <!-- Tempat render Fetch API dari JSON -->
-            <div id="produk-dinamis" class="product-grid" aria-live="polite"></div>
+            <div id="produk-dinamis" class="row g-4" aria-live="polite"></div>
+        </section>
+
+        <!-- Produk Pilihan -->
+        <section class="mb-5" aria-labelledby="produk-pilihan-title">
+            <h2 id="produk-pilihan-title">Produk Pilihan</h2>
+            <div class="row g-4">
+                <div class="col-12 col-md-4">
+                    <article class="product-card h-100">
+                        <span class="product-badge">Terlaris</span>
+                        <h3>Fresh Flowers</h3>
+                        <p>Bunga segar pilihan dengan tampilan cantik dan harum</p>
+                        <p class="price">Rp10.000</p>
+                        <div class="card-actions">
+                            <a class="button" href="kontak.html">Tanya produk</a>
+                            <a href="#harga-title">Lihat tabel harga</a>
+                        </div>
+                    </article>
+                </div>
+
+
+                <div class="col-12 col-md-4">
+                    <article class="product-card h-100">
+                        <span class="product-badge">Terbaru</span>
+                        <h3>Bear Bouquet</h3>
+                        <p>Boneka pilihan dengan tampilan modern.</p>
+                        <p class="price">Rp50.000</p>
+                        <div class="card-actions">
+                            <a class="button" href="kontak.html">Tanya produk</a>
+                            <a href="#harga-title">Lihat tabel harga</a>
+                        </div>
+                    </article>
+                </div>
+
+
+                <div class="col-12 col-md-4">
+                    <article class="product-card h-100">
+                        <span class="product-badge">Hemat</span>
+                        <h3>Flower Bouquet</h3>
+                        <p>Rangkaian bunga cantik yang cocok untuk hadiah.</p>
+                        <p class="price">Rp70.000</p>
+                        <div class="card-actions">
+                            <a class="button" href="kontak.html">Tanya produk</a>
+                            <a href="#harga-title">Lihat tabel harga</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
         </section>
 
         <!-- Daftar Harga -->
-        <section aria-labelledby="harga-title">
+        <section class="mb-5" aria-labelledby="harga-title">
             <h2 id="harga-title">Daftar Harga</h2>
 
             <div class="table-scroll" role="region" aria-labelledby="daftar-harga-caption" tabindex="0">
 
                 <table>
-                    <caption>Daftar harga produk Florist</caption>
+                    <caption id="daftar-harga-caption">
+                        Daftar harga produk Florist
+                    </caption>
+
                     <thead>
                         <tr>
                             <th scope="col">Produk</th>
-                            <th scope="col">Detail</th>
+                            <th scope="col">Kategori</th>
                             <th scope="col">Harga</th>
                         </tr>
                     </thead>
 
                     <tbody>
                         <tr>
-                            <th scope="row">Fresh Flowers</th>
-                            <td>1 Tangkai</td>
-                            <td>Rp10.000</td>
+                            <th scope="row">Bloom Box</th>
+                            <td>Flowers</td>
+                            <td>Rp85.000</td>
                         </tr>
+
                         <tr>
-                            <th scope="row">Flower Bouquet</th>
-                            <td>3 Tangkai</td>
+                            <th scope="row">Flowers Bouquet</th>
+                            <td>Flowers</td>
                             <td>Rp70.000</td>
                         </tr>
+
                         <tr>
                             <th scope="row">Bear Bouquet</th>
-                            <td>Small</td>
+                            <td>Bear</td>
                             <td>Rp50.000</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Gift Set</th>
+                            <td>Bundling</td>
+                            <td>Rp110.000</td>
                         </tr>
                     </tbody>
                 </table>
@@ -157,8 +193,10 @@
 
     <footer class="site-footer">
         <p>&copy; 2026 Florist. Data pada halaman ini bersifat dummy</p>
-        <a href="kontak.html">Hubungi Kami</a>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script type="module" src="js/catalog-api.js"></script>
+    <script src="js/nav.js" defer></script>
 </body>
 
 </html>
